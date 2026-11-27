@@ -21,6 +21,7 @@
 @font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/eb-garamond-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* ---------- tokens ---------- */
+/* Spacing: only --s1…--s9 (4px base: 4 inside small parts, 8-multiples between parts; inside ≤ outside). Radius: 0 photos/bands/tables, 2px controls and cards, 4px floating layers, 999px badges, 50% dots. Odd vertical paddings (10/11/13px) size text to the 44px target and are the documented exception. */
 :root{
   --red:#e31a18;          /* Grand Magistry web red (theme CSS); spec sheet lists #e31818 */
   --red-text:#c80e00;     /* darker red from the GM theme CSS, for link text on grey (contrast) */
@@ -113,7 +114,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .topbar a{color:#fff;text-decoration:none}
 .topbar a:hover{text-decoration:underline}
 .topbar-home{font-weight:600;letter-spacing:.02em}
-.lang{display:flex;gap:2px;margin-left:auto}
+.lang{display:flex;gap:var(--s1);margin-left:auto}
 .lang a{display:inline-grid;place-items:center;min-width:32px;min-height:28px;padding:0 6px;border-radius:2px;font-weight:500;transition:background var(--fast) var(--ease),color var(--fast) var(--ease)}
 .lang a:hover{background:rgba(255,255,255,.18);text-decoration:none}
 .lang a[aria-current]{background:#fff;color:var(--red);font-weight:700}
@@ -137,7 +138,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .nav-list .is-active{background:#2f2f2f;box-shadow:inset 0 -3px 0 var(--red)}
 .sub-toggle{display:none}
 .sub{list-style:none;margin:0;padding:var(--s2) 0;position:absolute;left:0;top:100%;min-width:100%;width:max-content;max-width:340px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.14);z-index:20;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity var(--fast) var(--ease),transform var(--fast) var(--ease),visibility 0s linear var(--fast)}
-.sub a{display:block;padding:9px 18px;color:var(--ink);text-decoration:none;font-size:.92rem;transition:background var(--fast) var(--ease),color var(--fast) var(--ease)}
+.sub a{display:block;padding:var(--s2) var(--s4);color:var(--ink);text-decoration:none;font-size:.92rem;transition:background var(--fast) var(--ease),color var(--fast) var(--ease)}
 .sub a:hover{background:var(--grey);color:var(--red-text)}
 /* the last items open their list leftwards, so no list reaches past the right edge (a hidden list still widens the page at tablet widths) */
 .nav-list>li:nth-last-child(-n+3)>.sub{left:auto;right:0}
@@ -162,7 +163,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
   .banner-home{top:16px}
   .mainnav .wrap{padding-left:0;padding-right:0}
   .mainnav{border-top:1px solid rgba(255,255,255,.12)}
-  .menu-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 max(var(--gutter),env(safe-area-inset-left,0px));background:none;border:0;color:#fff;font:600 .85rem var(--ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .menu-toggle{display:flex;align-items:center;gap:var(--s2);width:100%;min-height:48px;padding:0 max(var(--gutter),env(safe-area-inset-left,0px));background:none;border:0;color:#fff;font:600 .85rem var(--ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
   .menu-toggle::before{content:"";width:18px;height:12px;background:linear-gradient(#fff,#fff) 0 0/100% 2px no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 2px no-repeat,linear-gradient(#fff,#fff) 0 100%/100% 2px no-repeat;transition:transform var(--med) var(--ease)}
   .menu-toggle[aria-expanded="true"]::before{transform:rotate(90deg)}
   .menu{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--med) var(--ease)}
@@ -193,7 +194,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 
 .cal-widget .skeleton,.cal-widget .cal-loading,.cal-widget .cal-fallback{display:none}
 .downloads{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s7)}
-.downloads li{display:grid;gap:3px}
+.downloads li{display:grid;gap:var(--s1)}
 .downloads b{font:500 1.18rem/1.25 var(--display);color:var(--ink-strong)}
 .file-meta{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--muted);border:1px solid var(--rule);padding:0 4px;border-radius:2px}
 
@@ -245,7 +246,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .prose td:first-child{color:var(--muted);width:3.5em}
 
 .index-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);max-width:68ch}
-.index-list a{display:grid;gap:3px;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);transition:background var(--med) var(--ease)}
+.index-list a{display:grid;gap:var(--s1);padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);transition:background var(--med) var(--ease)}
 .index-list a:hover{background:linear-gradient(90deg,var(--grey),rgba(243,243,243,0))}
 .index-list b{font:500 1.3rem/1.25 var(--display);color:var(--ink-strong)}
 .index-list a:hover b{color:var(--red-text)}
