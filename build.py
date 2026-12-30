@@ -86,7 +86,7 @@ def fill(s, **kw):
 
 
 def num(x, lang):
-    return f"{x:g}".replace(".", ",") if lang == "cs" else f"{x:g}"
+    return f"{x:g}".replace(".", ",") if lang != "en" else f"{x:g}"
 
 
 def cover(key):
