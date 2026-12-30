@@ -119,7 +119,7 @@
   });
 })();
 
-// A button whose icon or label changes (password eye, "Odesílám…", "Uloženo", an open/closed toggle…) blurs softly into its new
+// A button whose icon or label changes (password eye, "Odesílám…", "Uloženo"…) blurs softly into its new
 // state. Content-only when the button holds just elements (icon, spans), so its background stays crisp; off for reduced motion.
 (function () {
   if (!window.MutationObserver || !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -142,5 +142,5 @@
       });
     });
   }).observe(document.body, { subtree: true, childList: true, characterData: true, characterDataOldValue: true,
-      attributes: true, attributeOldValue: true, attributeFilter: ["aria-pressed", "aria-expanded", "aria-checked", "data-state"] });
+      attributes: true, attributeOldValue: true, attributeFilter: ["aria-pressed", "aria-checked", "data-state"] });
 })();
