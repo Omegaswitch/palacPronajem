@@ -83,10 +83,14 @@
     });
     function show(n) {
       i = (n + links.length) % links.length;
+      img.onload = img.onerror = function () {
+        img.style.opacity = "";
+        new Image().src = links[(i + 1) % links.length].getAttribute("href");  // the next one is ready when asked for
+      };
       img.src = links[i].getAttribute("href");
+      img.style.opacity = img.complete ? "" : 0.35;  // the previous photograph dims until the new one is here
       img.alt = links[i].querySelector("img").alt;
       count.textContent = (i + 1) + " / " + links.length;
-      new Image().src = links[(i + 1) % links.length].getAttribute("href");  // the next one is ready when asked for
     }
     d.querySelector(".v-close").addEventListener("click", function () { d.close(); });
     d.querySelector(".v-prev").addEventListener("click", function () { show(i - 1); });
@@ -96,9 +100,13 @@
       if (e.key === "ArrowLeft") show(i - 1);
       else if (e.key === "ArrowRight") show(i + 1);
     });
+    d.addEventListener("wheel", function (e) { if (!e.ctrlKey) e.preventDefault(); }, { passive: false });  // the page behind stays still
+    // enlarged with two fingers: one finger moves the photograph then and does not turn it
+    var zoomed = function () { return !!window.visualViewport && visualViewport.scale > 1.01; };
+    if (window.visualViewport) visualViewport.addEventListener("resize", function () { d.style.touchAction = zoomed() ? "auto" : ""; });
     d.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
     d.addEventListener("pointerup", function (e) {
-      if (x0 !== null && Math.abs(e.clientX - x0) > 50) show(i + (e.clientX < x0 ? 1 : -1));
+      if (x0 !== null && !zoomed() && Math.abs(e.clientX - x0) > 50) show(i + (e.clientX < x0 ? 1 : -1));
       x0 = null;
     });
     d.addEventListener("close", function () { links[i].focus(); });
@@ -114,7 +122,7 @@
   });
 })();
 
-// A button whose icon or label changes (password eye, "Odesílám…", "Uloženo", an open/closed toggle…) blurs softly into its new
+// A button whose icon or label changes (password eye, "Odesílám…", "Uloženo"…) blurs softly into its new
 // state. Content-only when the button holds just elements (icon, spans), so its background stays crisp; off for reduced motion.
 (function () {
   if (!window.MutationObserver || !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -137,5 +145,5 @@
       });
     });
   }).observe(document.body, { subtree: true, childList: true, characterData: true, characterDataOldValue: true,
-      attributes: true, attributeOldValue: true, attributeFilter: ["aria-pressed", "aria-expanded", "aria-checked", "data-state"] });
+      attributes: true, attributeOldValue: true, attributeFilter: ["aria-pressed", "aria-checked", "data-state"] });
 })();

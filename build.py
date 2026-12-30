@@ -86,7 +86,7 @@ def fill(s, **kw):
 
 
 def num(x, lang):
-    return f"{x:g}".replace(".", ",") if lang == "cs" else f"{x:g}"
+    return f"{x:g}".replace(".", ",") if lang != "en" else f"{x:g}"
 
 
 def cover(key):
@@ -96,7 +96,7 @@ def cover(key):
 # ---------------------------------------------------------------- layout
 
 FONTS_PRELOAD = ["asap-latin-400-normal", "eb-garamond-latin-500-normal"]
-FONTS_PRELOAD_CS = ["asap-latin-ext-400-normal", "eb-garamond-latin-ext-500-normal"]  # Czech accents (ř, ů, ě…) sit in the latin-ext files
+FONTS_PRELOAD_CS = ["asap-latin-ext-400-normal", "eb-garamond-latin-ext-500-normal-v2"]  # Czech accents (ř, ů, ě…) sit in the latin-ext files
 # inlined in every page (about 7 kB compressed): no render-blocking stylesheet request
 CSS = re.sub(r"\s*([{}:;,>])\s*", r"\1", re.sub(r"/\*.*?\*/|\n\s*", "", (STATIC / "css" / "site.css").read_text(encoding="utf-8"), flags=re.S)).replace(";}", "}")
 
@@ -146,7 +146,7 @@ def layout(*, lang, key, title, body, description="", image="/media/palac-1600.w
     robots = '<meta name="robots" content="noindex, nofollow">' if not PRODUCTION else ""
     alt_links = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE["baseUrl"]}{url_of(key, l)}">' for l in LANGS) + \
         f'<link rel="alternate" hreflang="x-default" href="{SITE["baseUrl"]}{url_of(key, "cs")}">' if key else ""
-    hero = '<link rel="preload" as="image" href="/media/palac-800.webp" imagesrcset="/media/palac-480.webp 480w, /media/palac-800.webp 800w, /media/palac-1280.webp 1280w, /media/palac-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">' if key == "home" else ""
+    hero = '<link rel="preload" as="image" href="/media/palac-portrait-960.webp" media="(max-width: 480px)" fetchpriority="high"><link rel="preload" media="(min-width: 481px)" as="image" href="/media/palac-800.webp" imagesrcset="/media/palac-480.webp 480w, /media/palac-800.webp 800w, /media/palac-1280.webp 1280w, /media/palac-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">' if key == "home" else ""
     lockups = "".join(f'<link rel="prefetch" href="/img/lockup/{l}.svg" as="image">' for l in LANGS if l != lang)
     preload = hero + lockups + "".join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in FONTS_PRELOAD + (FONTS_PRELOAD_CS if lang == "cs" else [])) + \
         '<link rel="preload" href="/img/banner/banner-photo.webp" as="image" fetchpriority="high">'
@@ -215,12 +215,12 @@ def layout(*, lang, key, title, body, description="", image="/media/palac-1600.w
  <div class="f-id"><div class="wrap">
   <p class="f-name">{esc(u['siteFull'])}</p>
   <p>{esc(u['contactOrg'])}</p>
-  <p>{esc(' '.join(u['contactAddress']))} · <a href="mailto:{c['email']}">{c['email']}</a> · {tel(c['phone'])}</p>
+  <p>{esc(' '.join(u['contactAddress']))} · <a href="mailto:{c['email']}">{c['email']}</a></p>
+  <p>{esc(u['mobile'])}: {tel(c['mobile'])} · {esc(u['phone'])}: {tel(c['phone'])}</p>
  </div></div>
  <div class="f-red"><div class="wrap">
   <p>{esc(u['maltezskyrad'])}: <a href="https://www.maltezskyrad.cz/">www.maltezskyrad.cz</a></p>
   <p>{esc(u['orderofmalta'])}: <a href="https://www.orderofmalta.int/">www.orderofmalta.int</a></p>
-  <p>{esc(u['mobile'])}: {tel(c['mobile'])}</p>
  </div></div>
 </footer>
 </body>
@@ -261,17 +261,17 @@ def page(key, lang, inner, lead="", image=None):
 
 
 def room_list(lang, heading="h3"):
-    """Rooms as a photo mosaic: name, other name, floor and number of photographs over each cover."""
+    """Rooms as a photo mosaic: name, floor and number of photographs over each cover."""
     u = L[lang]["ui"]
     tiles = []
     for i, k in enumerate(ROOMS):
         r, meta = L[lang]["rooms"][k], []
-        if r["aka"]:
-            meta.append(f'{u["aka"]} {r["aka"]}')
         if ROOM[k].get("floor"):
             meta.append(u["floors"][ROOM[k]["floor"]])
-        meta.append(fill(u["photos"], n=len(PHOTOS[k])))
-        sizes = "(min-width: 961px) 50vw, 100vw" if i in (0, 6) else "(min-width: 961px) 25vw, 50vw"
+        meta.append(fill(u["photos"], n=len(PHOTOS[k])).replace(" ", "\u00a0"))
+        # tile widths, see .mosaic in site.css; 60vw on a phone is deliberate: the 800 px file is enough there
+        sizes = {0: "(min-width: 961px) 50vw, (min-width: 641px) 100vw, 60vw", 1: "(min-width: 961px) 25vw, 50vw",
+                 3: "(min-width: 961px) 25vw, (min-width: 641px) 100vw, 60vw"}.get(i, "50vw")
         tiles.append(f'<li><a href="{r["url"]}">{photo(cover(k), "", sizes=sizes)}'
                      f'<span class="m-text"><{heading} class="m-title">{esc(r["title"])}</{heading}><span class="m-meta">{esc(" · ".join(meta))}</span></span></a></li>')
     return f'<ul class="mosaic">{"".join(tiles)}</ul>'
@@ -304,17 +304,10 @@ def contact_card(lang):
 </dl>"""
 
 
-def links(lang):
-    u = L[lang]["ui"]
-    return (f'<ul class="plain-links"><li><a href="{u["historyUrl"]}">{esc(u["historyLink"])}</a></li>'
-            f'<li><a href="https://www.maltezskyrad.cz/">{esc(u["maltezskyrad"])} – www.maltezskyrad.cz</a></li>'
-            f'<li><a href="https://www.orderofmalta.int/">{esc(u["orderofmalta"])} – www.orderofmalta.int</a></li></ul>')
-
-
 def gallery(key, lang):
     u, n, title = L[lang]["ui"], len(PHOTOS[key]), title_of(key, lang)
     items = "".join(f'<li><a class="g-photo" href="/media/{p}-1600.webp" data-i="{i}" aria-label="{esc(u["openPhoto"])}: {esc(fill(u["photoAlt"], room=title, i=i, n=n))}">'
-                    f'{photo(p, fill(u["photoAlt"], room=title, i=i, n=n), sizes="(min-width: 961px) 280px, (min-width: 641px) 33vw, 50vw")}</a></li>'
+                    f'{photo(p, fill(u["photoAlt"], room=title, i=i, n=n), sizes="(min-width: 961px) 280px, (min-width: 641px) 33vw, 36vw")}</a></li>'
                     for i, p in enumerate(PHOTOS[key], 1))
     return (f'<ul class="room-gallery" data-close="{esc(u["close"])}" data-prev="{esc(u["prev"])}" data-next="{esc(u["next"])}">{items}</ul>')
 
@@ -326,7 +319,7 @@ def render_home(lang):
     t, u, c = L[lang], L[lang]["ui"], SITE["contact"]
     body = f"""
 <section class="hero" aria-labelledby="home-title">
- <div class="hero-media">{photo('palac', '', sizes='100vw', eager=True)}</div>
+ <div class="hero-media"><picture><source media="(max-width: 480px)" srcset="/media/palac-portrait-960.webp">{photo('palac', '', sizes='100vw', eager=True)}</picture></div>
  <div class="wrap hero-grid">
   <div class="hero-text">
    <p class="kicker">{esc(u['kicker'])}</p>
@@ -343,17 +336,15 @@ def render_home(lang):
 
 <section class="band" aria-labelledby="about-title"><div class="wrap split">
  <div class="split-head"><h2 id="about-title" class="display-m">{esc(u['aboutTitle'])}</h2><p>{esc(u['aboutText'])}</p>
-  <p><a class="link-strong" href="{u['historyUrl']}">{esc(u['historyLink'])}</a></p></div>
+  <p><a class="link-strong" href="{url_of('historie', lang)}">{esc(title_of('historie', lang))}</a></p></div>
  <dl class="contact-card facts">
-  <div><dt>{esc(u['factsEvents'])}</dt><dd>{esc(u['factsEventsValue'])}</dd></div>
-  <div><dt>{esc(u['factsPrices'])}</dt><dd>{esc(u['factsPricesValue'])}</dd></div>
   <div><dt>{esc(u['factsCatering'])}</dt><dd>{esc(u['factsCateringValue'])}</dd></div>
   <div><dt>{esc(u['factsAddress'])}</dt><dd>{'<br>'.join(esc(x) for x in u['contactAddress'])}</dd></div>
  </dl>
 </div></section>
 
 <section class="band band-grey" aria-labelledby="spaces-title"><div class="wrap stack">
- <div class="split-head"><h2 id="spaces-title" class="display-m">{esc(u['spacesTitle'])}</h2><p>{esc(u['spacesText'])}</p></div>
+ <h2 id="spaces-title" class="display-m">{esc(u['spacesTitle'])}</h2>
  {room_list(lang)}
 </div></section>
 
@@ -387,12 +378,9 @@ def render_room(key, lang):
         facts.append((u["aka"], esc(r["aka"])))
     if ROOM[key].get("floor"):
         facts.append((u["floor"], esc(u["floors"][ROOM[key]["floor"]])))
-    if key in SITE["capacity"]:
-        c = SITE["capacity"][key]
-        facts.append((u["size"], f'{" × ".join(num(x, lang) for x in c["size"])} m · {c["area"]} m²'))
     if ROOM[key].get("plan"):
         pl = PLAN[ROOM[key]["plan"]]
-        facts.append((u["planLink"], f'<a href="{pl["file"]}">{esc(L[lang]["plans"][pl["key"]])}</a> <span class="file-meta">PDF</span>'))
+        facts.append((u["planLink"], f'<a href="{pl["file"]}">{esc(L[lang]["plans"][pl["key"]])}</a>&nbsp;<span class="file-meta">PDF</span>'))
     dl = "<dl class=\"contact-card\">" + "".join(f"<div><dt>{esc(a)}</dt><dd>{b}</dd></div>" for a, b in facts) + "</dl>" if facts else ""
     cap = capacity_table(lang, key) if key in SITE["capacity"] else ""
     inner = f'{dl}{cap}{gallery(key, lang)}<p><a class="btn" href="{mailto(lang)}">{esc(u["rentButton"])}</a></p>'
@@ -416,13 +404,13 @@ def render_downloads(lang):
 
 def render_contact(lang):
     u = L[lang]["ui"]
-    inner = f'{contact_card(lang)}<p><a class="btn" href="{mailto(lang)}">{esc(u["rentButton"])}</a></p><h2 class="display-s">{esc(u["linksTitle"])}</h2>{links(lang)}'
+    inner = f'{contact_card(lang)}<p><a class="btn" href="{mailto(lang)}">{esc(u["rentButton"])}</a></p><h2 class="display-s">{esc(u["linksTitle"])}</h2><p><a class="link-strong" href="{url_of("historie", lang)}">{esc(title_of("historie", lang))}</a></p>'
     return page("kontakt", lang, inner)
 
 
 def render_404():
     u = L["cs"]["ui"]
-    body = f'<div class="wrap page page--simple"><header class="page-head"><h1 class="display">{esc(u["notFound"])}</h1></header><div class="prose"><p>{esc(u["notFoundText"])}</p><p><a class="link-strong" href="/">{esc(u["home"])}</a></p></div></div>'
+    body = f'<div class="wrap page page--simple"><header class="page-head"><h1 class="display">{esc(u["notFound"])}</h1></header><div class="prose"><p>{esc(u["notFoundText"])}</p><p lang="en">{esc(L["en"]["ui"]["notFoundText"])}</p><p><a class="link-strong" href="/">{esc(u["home"])}</a></p></div></div>'
     return layout(lang="cs", key=None, title=u["notFound"], body=body, description=u["notFoundText"])
 
 

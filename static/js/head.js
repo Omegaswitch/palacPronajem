@@ -9,7 +9,8 @@ function keptY() { try { return sessionStorage.getItem("keepY"); } catch (e) { r
 function langSwitch() { try { return sessionStorage.getItem("langSwitch"); } catch (e) { return null; } }
 addEventListener("click", function (e) {
   var a = e.target.closest && e.target.closest(".side-nav a, .index-list a, .lang a");
-  if (!a) return;
+  // a new tab must not leave the note behind; on phones the side menu sits under the content, so the page opens at its top
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || (a.closest(".side-nav") && innerWidth < 961)) return;
   try {
     sessionStorage.setItem("keepY", String(scrollY));
     if (a.closest(".lang")) sessionStorage.setItem("langSwitch", "1");
