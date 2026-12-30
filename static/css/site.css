@@ -281,14 +281,14 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .f-nav a:hover{text-decoration:underline}
 .f-id .wrap{padding-block:var(--s5);display:grid;gap:4px;font-size:.9rem}
 .f-name{font-weight:700;color:var(--ink-strong)}
-.f-id a{color:var(--red-text)}
+.f-id a{color:var(--red-text);white-space:nowrap}
 .f-red{background:var(--red);color:#fff;font-size:.85rem}
-.f-red .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3) var(--s6);padding-block:var(--s5)}
+.f-red .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s6);padding-block:var(--s5)}
 .f-red a{color:#fff}
 
 /* ---------- touch: standalone links get a finger-sized target (44px) without changing desktop ---------- */
 @media (pointer:coarse){
-  .crumbs li>*,.link-strong,.f-nav a,.f-red a,.contact-card a,.f-id a,.plain-links a{display:inline-block;padding-block:12px}
+  .crumbs li>*,.link-strong,.f-nav a,.f-red a,.contact-card a,.f-id a{display:inline-block;padding-block:12px}
   .contact-card a,.f-id a{margin-block:-12px}  /* the finger area grows, the row does not */
   .side-nav a{padding-block:10px}
   .crumbs{padding-top:var(--s2)}
@@ -349,7 +349,6 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .next p{margin:0}
 .next-reg{font-size:.95rem;color:var(--ink)}
 .next-links{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s2)!important}
-.plain-links{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
 .btn--ghost{background:none;color:var(--red);box-shadow:inset 0 0 0 1px var(--red);gap:var(--s3)}
 .btn--ghost:hover{background:var(--red);color:#fff}
 .btn--ghost:hover .file-meta{color:#fff;border-color:rgba(255,255,255,.6)}

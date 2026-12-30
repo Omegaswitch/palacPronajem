@@ -215,12 +215,12 @@ def layout(*, lang, key, title, body, description="", image="/media/palac-1600.w
  <div class="f-id"><div class="wrap">
   <p class="f-name">{esc(u['siteFull'])}</p>
   <p>{esc(u['contactOrg'])}</p>
-  <p>{esc(' '.join(u['contactAddress']))} · <a href="mailto:{c['email']}">{c['email']}</a> · {tel(c['phone'])}</p>
+  <p>{esc(' '.join(u['contactAddress']))} · <a href="mailto:{c['email']}">{c['email']}</a></p>
+  <p>{esc(u['mobile'])}: {tel(c['mobile'])} · {esc(u['phone'])}: {tel(c['phone'])}</p>
  </div></div>
  <div class="f-red"><div class="wrap">
   <p>{esc(u['maltezskyrad'])}: <a href="https://www.maltezskyrad.cz/">www.maltezskyrad.cz</a></p>
   <p>{esc(u['orderofmalta'])}: <a href="https://www.orderofmalta.int/">www.orderofmalta.int</a></p>
-  <p>{esc(u['mobile'])}: {tel(c['mobile'])}</p>
  </div></div>
 </footer>
 </body>
@@ -304,13 +304,6 @@ def contact_card(lang):
 </dl>"""
 
 
-def links(lang):
-    u = L[lang]["ui"]
-    return (f'<ul class="plain-links"><li><a href="{u["historyUrl"]}">{esc(u["historyLink"])}</a></li>'
-            f'<li><a href="https://www.maltezskyrad.cz/">{esc(u["maltezskyrad"])} – www.maltezskyrad.cz</a></li>'
-            f'<li><a href="https://www.orderofmalta.int/">{esc(u["orderofmalta"])} – www.orderofmalta.int</a></li></ul>')
-
-
 def gallery(key, lang):
     u, n, title = L[lang]["ui"], len(PHOTOS[key]), title_of(key, lang)
     items = "".join(f'<li><a class="g-photo" href="/media/{p}-1600.webp" data-i="{i}" aria-label="{esc(u["openPhoto"])}: {esc(fill(u["photoAlt"], room=title, i=i, n=n))}">'
@@ -343,7 +336,7 @@ def render_home(lang):
 
 <section class="band" aria-labelledby="about-title"><div class="wrap split">
  <div class="split-head"><h2 id="about-title" class="display-m">{esc(u['aboutTitle'])}</h2><p>{esc(u['aboutText'])}</p>
-  <p><a class="link-strong" href="{u['historyUrl']}">{esc(u['historyLink'])}</a></p></div>
+  <p><a class="link-strong" href="{url_of('historie', lang)}">{esc(title_of('historie', lang))}</a></p></div>
  <dl class="contact-card facts">
   <div><dt>{esc(u['factsCatering'])}</dt><dd>{esc(u['factsCateringValue'])}</dd></div>
   <div><dt>{esc(u['factsAddress'])}</dt><dd>{'<br>'.join(esc(x) for x in u['contactAddress'])}</dd></div>
@@ -411,7 +404,7 @@ def render_downloads(lang):
 
 def render_contact(lang):
     u = L[lang]["ui"]
-    inner = f'{contact_card(lang)}<p><a class="btn" href="{mailto(lang)}">{esc(u["rentButton"])}</a></p><h2 class="display-s">{esc(u["linksTitle"])}</h2>{links(lang)}'
+    inner = f'{contact_card(lang)}<p><a class="btn" href="{mailto(lang)}">{esc(u["rentButton"])}</a></p><h2 class="display-s">{esc(u["linksTitle"])}</h2><p><a class="link-strong" href="{url_of("historie", lang)}">{esc(title_of("historie", lang))}</a></p>'
     return page("kontakt", lang, inner)
 
 
