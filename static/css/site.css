@@ -362,7 +362,8 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .mosaic a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,0) 45%,rgba(17,17,17,.78) 100%);transition:opacity var(--med) var(--ease)}
 .m-text{position:absolute;left:0;right:0;bottom:0;z-index:1;display:grid;gap:2px;padding:var(--s4) var(--s5)}
 .m-title{font:500 1.35rem/1.2 var(--display);color:#fff}
-.mosaic li:nth-child(1) .m-title,.mosaic li:nth-child(6) .m-title{font-size:clamp(1.5rem,2.4vw,2rem)}
+.mosaic li:nth-child(1) .m-title{font-size:clamp(1.5rem,2.4vw,2rem)}
+@media (min-width:641px){.mosaic li:nth-child(n+5) .m-title{font-size:clamp(1.5rem,2.4vw,2rem)}}
 .m-meta{font-size:.82rem;color:rgba(255,255,255,.85)}
 .mosaic a::before{content:"";position:absolute;left:0;bottom:0;z-index:1;width:0;height:3px;background:var(--red);transition:width var(--med) var(--ease)}
 @media (hover:hover){.mosaic a:hover img{transform:scale(1.04)}.mosaic a:hover::before{width:100%}}
