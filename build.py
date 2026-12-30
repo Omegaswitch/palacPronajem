@@ -96,7 +96,7 @@ def cover(key):
 # ---------------------------------------------------------------- layout
 
 FONTS_PRELOAD = ["asap-latin-400-normal", "eb-garamond-latin-500-normal"]
-FONTS_PRELOAD_CS = ["asap-latin-ext-400-normal", "eb-garamond-latin-ext-500-normal"]  # Czech accents (ř, ů, ě…) sit in the latin-ext files
+FONTS_PRELOAD_CS = ["asap-latin-ext-400-normal", "eb-garamond-latin-ext-500-normal-v2"]  # Czech accents (ř, ů, ě…) sit in the latin-ext files
 # inlined in every page (about 7 kB compressed): no render-blocking stylesheet request
 CSS = re.sub(r"\s*([{}:;,>])\s*", r"\1", re.sub(r"/\*.*?\*/|\n\s*", "", (STATIC / "css" / "site.css").read_text(encoding="utf-8"), flags=re.S)).replace(";}", "}")
 
