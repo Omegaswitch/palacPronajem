@@ -14,14 +14,14 @@
   "schodiste": {"url": "/prostory/schodiste/", "title": "Schodiště", "aka": "", "lead": "Monumentální trojramenné schodiště paláce se sochami puttů nesoucích světla, z dílny Matyáše Bernarda Brauna."},
   "vez": {"url": "/prostory/vez/", "title": "Věž", "aka": "", "lead": "Gotická místnost ve věži s křížovou klenbou a arkýřovým oknem."},
   "jidelna": {"url": "/prostory/velkoprevorska-jidelna/", "title": "Velkopřevorská jídelna", "aka": "", "lead": "Menší jídelna v prvním patře pro posezení u stolu."},
-  "cerveny-salon": {"url": "/prostory/cerveny-salon/", "title": "Červený salón", "aka": "Růžový salonek", "lead": "Salon v prvním patře, mezi Rytířským sálem a Velkopřevorskou jídelnou."},
+  "cerveny-salon": {"url": "/prostory/cerveny-salon/", "title": "Červený salon", "aka": "Růžový salonek", "lead": "Salon v prvním patře, mezi Rytířským sálem a Velkopřevorskou jídelnou."},
   "rytirsky-sal": {"url": "/prostory/rytirsky-sal/", "title": "Rytířský sál", "aka": "Velkopřevorský sál", "lead": "Největší sál paláce v prvním patře, s kachlovými kamny, mramorovým krbem a parketovou podlahou."}
  },
  "plans": {
   "zahrada": "Nákres zahrady",
   "prizemi": "Půdorys přízemí – sala terrena",
   "patro": "Půdorys prvního patra",
-  "salony": "Půdorys prvního patra – Rytířský sál (Velkopřevorský sál), Červený salón (Růžový salonek) a Velkopřevorská jídelna"
+  "salony": "Půdorys prvního patra – Rytířský sál (Velkopřevorský sál), Červený salon (Růžový salonek) a Velkopřevorská jídelna"
  },
  "ui": {
   "skip": "Přejít na obsah",
