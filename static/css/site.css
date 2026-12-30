@@ -283,7 +283,9 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 
 /* ---------- touch: standalone links get a finger-sized target (44px) without changing desktop ---------- */
 @media (pointer:coarse){
-  .crumbs li>*,.link-strong,.f-nav a,.f-red a,.contact-card a,.plain-links a{display:inline-block;padding-block:12px}
+  .crumbs li>*,.link-strong,.f-nav a,.f-red a,.contact-card a,.f-id a,.plain-links a{display:inline-block;padding-block:12px}
+  .contact-card a,.f-id a{margin-block:-12px}  /* the finger area grows, the row does not */
+  .side-nav a{padding-block:10px}
   .crumbs{padding-top:var(--s2)}
   .crumbs ol{gap:0}
   .f-nav ul{row-gap:0}
