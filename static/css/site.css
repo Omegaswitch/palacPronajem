@@ -429,7 +429,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
   .mosaic img{position:absolute;inset:0}
   .m-text{position:relative;padding:var(--s4)}
   .next{padding:var(--s5)}
-  .plans li{grid-template-columns:120px minmax(0,1fr);gap:var(--s4)}
+  .plans li{grid-template-columns:minmax(0,120px) minmax(min-content,1fr);gap:var(--s4)}
   .r-title{font-size:1.15rem}
   .viewer{grid-template-columns:44px minmax(0,1fr) 44px}
 }
