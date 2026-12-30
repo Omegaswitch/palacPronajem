@@ -1,9 +1,9 @@
-# Graph Report - palacpronajem  (2026-11-13)
+# Graph Report - palace-try  (2026-12-30)
 
 ## Corpus Check
-- 16 files · ~15,681 words
+- 17 files · ~17,711 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 19 file(s) not represented in the graph (top: .woff2 16, (none) 1, .css 1)
+- Unclassified: 18 file(s) not represented in the graph (top: .woff2 16, (none) 1, .ico 1)
 
 ## Summary
 - 94 nodes · 174 edges · 13 communities (9 shown, 4 thin omitted)
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c6477787`
+- Built from commit: `7c746c53`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
