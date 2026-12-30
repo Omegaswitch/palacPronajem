@@ -1,8 +1,8 @@
 {
   "build.py": {
-    "mtime": 1798632939.1122675,
-    "seen": 1798633043.4843826,
-    "ast_hash": "39cd4219364cfc3d4925ceb7916d1172",
+    "mtime": 1798635102.2419565,
+    "seen": 1798635159.6422193,
+    "ast_hash": "7596a9d3bd2eb7e9c3120dc6ca8bdef5",
     "semantic_hash": ""
   },
   "check.py": {
@@ -12,33 +12,33 @@
     "semantic_hash": ""
   },
   "content/cs.json": {
-    "mtime": 1798632142.8603618,
-    "seen": 1798633043.4843953,
-    "ast_hash": "5e5176e234a03a9dbe0ed411adbc3dcc",
+    "mtime": 1798635102.1508548,
+    "seen": 1798635159.6422315,
+    "ast_hash": "dd8648bb785a53d93a14995c40321102",
     "semantic_hash": ""
   },
   "content/de.json": {
-    "mtime": 1798632142.8617592,
-    "seen": 1798633043.4843974,
-    "ast_hash": "98c33cff39ede2c1fe71a380377960a9",
+    "mtime": 1798635101.9583962,
+    "seen": 1798635159.642234,
+    "ast_hash": "2281ea1a67f5cd6e7ca310c7122c4ed3",
     "semantic_hash": ""
   },
   "content/en.json": {
-    "mtime": 1798632142.8617592,
-    "seen": 1798633043.4843988,
-    "ast_hash": "457b3d3910ff35f9f0c1e13b5c9b48f0",
+    "mtime": 1798635101.9583962,
+    "seen": 1798635159.6422365,
+    "ast_hash": "62985a6c350830e9fa6958f9286d8095",
     "semantic_hash": ""
   },
   "content/fr.json": {
-    "mtime": 1798632142.8617592,
-    "seen": 1798633043.4844007,
-    "ast_hash": "61b0d99d13a58bd6a2fcfd42112450de",
+    "mtime": 1798635101.9583962,
+    "seen": 1798635159.642238,
+    "ast_hash": "8ac83b8f05bd5d5f254d59df5ce94ed3",
     "semantic_hash": ""
   },
   "content/it.json": {
-    "mtime": 1798632142.8617592,
-    "seen": 1798633043.4844027,
-    "ast_hash": "88f192da7acafc30e61668e7088b57ed",
+    "mtime": 1798635101.9583962,
+    "seen": 1798635159.6422396,
+    "ast_hash": "e064f23e34a5928c71dc15e8758c75d3",
     "semantic_hash": ""
   },
   "content/site.json": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "static/js/site.js": {
-    "mtime": 1798632940.6396484,
-    "seen": 1798633043.4844124,
-    "ast_hash": "4da4a539488c01a67d6fe84e76f5bfcc",
+    "mtime": 1798634838.1303027,
+    "seen": 1798635159.642249,
+    "ast_hash": "8cecebe99c9ea2fd96c850a24a280ec3",
     "semantic_hash": ""
   },
   "static/speculation-rules.json": {
@@ -2394,9 +2394,9 @@
     "semantic_hash": ""
   },
   "static/css/site.css": {
-    "mtime": 1798632940.6396484,
-    "seen": 1798633043.484406,
-    "ast_hash": "32e4125f7486e0cb670c67b6b73c89e7",
+    "mtime": 1798635102.0536551,
+    "seen": 1798635159.6422436,
+    "ast_hash": "062db9d8959b93496e576d69101c68a0",
     "semantic_hash": ""
   },
   "static/media/palac-portrait-960.webp": {
