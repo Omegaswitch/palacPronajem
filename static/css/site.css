@@ -166,10 +166,10 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
   .menu-toggle{display:flex;align-items:center;gap:var(--s2);width:100%;min-height:48px;padding:0 max(var(--gutter),env(safe-area-inset-left,0px));background:none;border:0;color:#fff;font:600 .85rem var(--ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
   .menu-toggle::before{content:"";width:18px;height:12px;background:linear-gradient(#fff,#fff) 0 0/100% 2px no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 2px no-repeat,linear-gradient(#fff,#fff) 0 100%/100% 2px no-repeat;transition:transform var(--med) var(--ease)}
   .menu-toggle[aria-expanded="true"]::before{transform:rotate(90deg)}
-  .menu{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--med) var(--ease)}
+  .menu{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--med) var(--ease),visibility var(--med)}
   .menu>.nav-list{overflow:hidden;min-height:0}
-  .js .menu{grid-template-rows:0fr}
-  .js .menu.open{grid-template-rows:1fr}
+  .js .menu{grid-template-rows:0fr;visibility:hidden}
+  .js .menu.open{grid-template-rows:1fr;visibility:visible}
   .nav-list{flex-direction:column}
   .nav-list>li{display:grid;grid-template-columns:1fr auto;border-top:1px solid rgba(255,255,255,.12)}
   .nav-list>li>a{text-align:left;padding:13px max(var(--gutter),env(safe-area-inset-left,0px));border-right:0;font-size:.85rem}
