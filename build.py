@@ -261,16 +261,14 @@ def page(key, lang, inner, lead="", image=None):
 
 
 def room_list(lang, heading="h3"):
-    """Rooms as a photo mosaic: name, other name, floor and number of photographs over each cover."""
+    """Rooms as a photo mosaic: name, floor and number of photographs over each cover."""
     u = L[lang]["ui"]
     tiles = []
     for i, k in enumerate(ROOMS):
         r, meta = L[lang]["rooms"][k], []
-        if r["aka"]:
-            meta.append(f'{u["aka"]} {r["aka"]}')
         if ROOM[k].get("floor"):
             meta.append(u["floors"][ROOM[k]["floor"]])
-        meta.append(fill(u["photos"], n=len(PHOTOS[k])))
+        meta.append(fill(u["photos"], n=len(PHOTOS[k])).replace(" ", "\u00a0"))
         # tile widths, see .mosaic in site.css; 60vw on a phone is deliberate: the 800 px file is enough there
         sizes = {0: "(min-width: 961px) 50vw, (min-width: 641px) 100vw, 60vw", 1: "(min-width: 961px) 25vw, 50vw",
                  3: "(min-width: 961px) 25vw, (min-width: 641px) 100vw, 60vw"}.get(i, "50vw")
@@ -347,15 +345,13 @@ def render_home(lang):
  <div class="split-head"><h2 id="about-title" class="display-m">{esc(u['aboutTitle'])}</h2><p>{esc(u['aboutText'])}</p>
   <p><a class="link-strong" href="{u['historyUrl']}">{esc(u['historyLink'])}</a></p></div>
  <dl class="contact-card facts">
-  <div><dt>{esc(u['factsEvents'])}</dt><dd>{esc(u['factsEventsValue'])}</dd></div>
-  <div><dt>{esc(u['factsPrices'])}</dt><dd>{esc(u['factsPricesValue'])}</dd></div>
   <div><dt>{esc(u['factsCatering'])}</dt><dd>{esc(u['factsCateringValue'])}</dd></div>
   <div><dt>{esc(u['factsAddress'])}</dt><dd>{'<br>'.join(esc(x) for x in u['contactAddress'])}</dd></div>
  </dl>
 </div></section>
 
 <section class="band band-grey" aria-labelledby="spaces-title"><div class="wrap stack">
- <div class="split-head"><h2 id="spaces-title" class="display-m">{esc(u['spacesTitle'])}</h2><p>{esc(u['spacesText'])}</p></div>
+ <h2 id="spaces-title" class="display-m">{esc(u['spacesTitle'])}</h2>
  {room_list(lang)}
 </div></section>
 
@@ -389,9 +385,6 @@ def render_room(key, lang):
         facts.append((u["aka"], esc(r["aka"])))
     if ROOM[key].get("floor"):
         facts.append((u["floor"], esc(u["floors"][ROOM[key]["floor"]])))
-    if key in SITE["capacity"]:
-        c = SITE["capacity"][key]
-        facts.append((u["size"], f'{" × ".join(num(x, lang) for x in c["size"])} m · {c["area"]} m²'))
     if ROOM[key].get("plan"):
         pl = PLAN[ROOM[key]["plan"]]
         facts.append((u["planLink"], f'<a href="{pl["file"]}">{esc(L[lang]["plans"][pl["key"]])}</a>&nbsp;<span class="file-meta">PDF</span>'))
