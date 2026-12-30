@@ -101,9 +101,12 @@
       else if (e.key === "ArrowRight") show(i + 1);
     });
     d.addEventListener("wheel", function (e) { if (!e.ctrlKey) e.preventDefault(); }, { passive: false });  // the page behind stays still
+    // enlarged with two fingers: one finger moves the photograph then and does not turn it
+    var zoomed = function () { return !!window.visualViewport && visualViewport.scale > 1.01; };
+    if (window.visualViewport) visualViewport.addEventListener("resize", function () { d.style.touchAction = zoomed() ? "auto" : ""; });
     d.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
     d.addEventListener("pointerup", function (e) {
-      if (x0 !== null && Math.abs(e.clientX - x0) > 50) show(i + (e.clientX < x0 ? 1 : -1));
+      if (x0 !== null && !zoomed() && Math.abs(e.clientX - x0) > 50) show(i + (e.clientX < x0 ? 1 : -1));
       x0 = null;
     });
     d.addEventListener("close", function () { links[i].focus(); });
