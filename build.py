@@ -392,7 +392,7 @@ def render_room(key, lang):
         facts.append((u["size"], f'{" × ".join(num(x, lang) for x in c["size"])} m · {c["area"]} m²'))
     if ROOM[key].get("plan"):
         pl = PLAN[ROOM[key]["plan"]]
-        facts.append((u["planLink"], f'<a href="{pl["file"]}">{esc(L[lang]["plans"][pl["key"]])}</a> <span class="file-meta">PDF</span>'))
+        facts.append((u["planLink"], f'<a href="{pl["file"]}">{esc(L[lang]["plans"][pl["key"]])}</a>&nbsp;<span class="file-meta">PDF</span>'))
     dl = "<dl class=\"contact-card\">" + "".join(f"<div><dt>{esc(a)}</dt><dd>{b}</dd></div>" for a, b in facts) + "</dl>" if facts else ""
     cap = capacity_table(lang, key) if key in SITE["capacity"] else ""
     inner = f'{dl}{cap}{gallery(key, lang)}<p><a class="btn" href="{mailto(lang)}">{esc(u["rentButton"])}</a></p>'

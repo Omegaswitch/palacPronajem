@@ -349,7 +349,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .btn--ghost:hover{background:var(--red);color:#fff}
 .btn--ghost:hover .file-meta{color:#fff;border-color:rgba(255,255,255,.6)}
 .band-grey .contact-card{border-top-color:var(--rule)}
-.facts{max-width:none}
+.split .contact-card,.page--with-side .contact-card{max-width:none}
 
 /* rooms: photo mosaic of six, the exterior large and the last row two wide tiles (Red Salon, Knights' Hall); the name sits on a dark fade at the foot of each photo */
 .stack{display:grid;gap:var(--s6)}
