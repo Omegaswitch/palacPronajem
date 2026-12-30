@@ -252,7 +252,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .index-list a:hover b{color:var(--red-text)}
 .index-list span{font-size:.94rem;color:var(--muted)}
 
-.side-nav{position:sticky;top:var(--s5);border-top:3px solid var(--red);padding-top:var(--s3);font-size:.94rem}
+.side-nav{position:sticky;top:calc(var(--nav-h,0px) + var(--s5));border-top:3px solid var(--red);padding-top:var(--s3);font-size:.94rem}
 .side-nav .label a{color:var(--muted);text-decoration:none}
 .side-nav ul{list-style:none;margin:var(--s2) 0 0;padding:0}
 .side-nav ul ul{margin:0 0 var(--s2) var(--s4);font-size:.9rem}
