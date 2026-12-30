@@ -329,7 +329,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 /* ---------- velkoprevorskypalac.eu ---------- */
 /* home: the garden photograph carries the opening; text sits on a white panel so the photo never competes with it */
 /* fills the first screen below the header (about 300 px), content centred, so date and button are visible without scrolling */
-.hero{position:relative;background:var(--ink-strong);isolation:isolate;min-height:max(420px,calc(100svh - 300px));display:flex;align-items:center}
+.hero{position:relative;overflow:clip;background:var(--ink-strong);isolation:isolate;min-height:max(420px,calc(100svh - 300px));display:flex;align-items:center}
 .hero>.wrap{width:100%}
 .hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:60% 35%}
