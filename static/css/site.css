@@ -20,6 +20,11 @@
 @font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/eb-garamond-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"EB Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/eb-garamond-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
+/* stand-ins with the width and height of the real fonts, so nothing moves when those arrive */
+@font-face{font-family:"Asap Fallback";font-weight:400;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:98.8%;ascent-override:94.5%;descent-override:21.4%;line-gap-override:0%}
+@font-face{font-family:"Asap Fallback";font-weight:600 700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto-Bold");size-adjust:91%;ascent-override:102.6%;descent-override:23.3%;line-gap-override:0%}
+@font-face{font-family:"EB Garamond Fallback";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("Noto Serif");size-adjust:97.2%;ascent-override:103.6%;descent-override:30.6%;line-gap-override:0%}
+
 /* ---------- tokens ---------- */
 /* Spacing: only --s1…--s9 (4px base: 4 inside small parts, 8-multiples between parts; inside ≤ outside). Radius: 0 photos/bands/tables, 2px controls and cards, 4px floating layers, 999px badges, 50% dots. Odd vertical paddings (10/11/13px) size text to the 44px target and are the documented exception. */
 :root{
@@ -33,8 +38,8 @@
   --white:#fff;
   --sky:#a7b7d5;          /* right edge of the official banner photograph */
   --sky-left:#8ca2c7;     /* left edge of the same photograph */
-  --ui:"Asap","Segoe UI",Arial,sans-serif;
-  --display:"EB Garamond",Garamond,"Times New Roman",serif;
+  --ui:"Asap","Asap Fallback","Segoe UI",Arial,sans-serif;
+  --display:"EB Garamond","EB Garamond Fallback",Garamond,"Times New Roman",serif;
   --wrap:1180px;
   --gutter:clamp(16px,3vw,32px);
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
