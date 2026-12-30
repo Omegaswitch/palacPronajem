@@ -395,6 +395,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .viewer .v-prev::before,.viewer .v-next::before{content:"";width:12px;height:12px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateX(3px) rotate(45deg)}
 .viewer .v-next::before{transform:translateX(-3px) rotate(-135deg)}
 .viewer .v-count{grid-column:2;grid-row:3;font-size:.85rem;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.8)}
+.viewer{touch-action:pinch-zoom}  /* sideways swipes go to site.js */
 
 /* downloads: plan beside its title */
 .plans{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
