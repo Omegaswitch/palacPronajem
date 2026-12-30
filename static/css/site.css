@@ -415,6 +415,11 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
   .mosaic li:nth-child(1),.mosaic li:nth-child(4){grid-column:span 2}
 }
 @media (max-width:640px){
+  /* the tile grows when a long name needs it */
+  .mosaic{grid-auto-rows:minmax(clamp(150px,38vw,260px),auto)}
+  .mosaic a{display:grid;align-items:end}
+  .mosaic img{position:absolute;inset:0}
+  .m-text{position:relative;padding:var(--s4)}
   .next{padding:var(--s5)}
   .plans li{grid-template-columns:120px minmax(0,1fr);gap:var(--s4)}
   .r-title{font-size:1.15rem}
