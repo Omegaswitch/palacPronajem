@@ -146,7 +146,7 @@ def layout(*, lang, key, title, body, description="", image="/media/palac-1600.w
     robots = '<meta name="robots" content="noindex, nofollow">' if not PRODUCTION else ""
     alt_links = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE["baseUrl"]}{url_of(key, l)}">' for l in LANGS) + \
         f'<link rel="alternate" hreflang="x-default" href="{SITE["baseUrl"]}{url_of(key, "cs")}">' if key else ""
-    hero = '<link rel="preload" as="image" href="/media/palac-800.webp" imagesrcset="/media/palac-480.webp 480w, /media/palac-800.webp 800w, /media/palac-1280.webp 1280w, /media/palac-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">' if key == "home" else ""
+    hero = '<link rel="preload" as="image" href="/media/palac-portrait-960.webp" media="(max-width: 480px)" fetchpriority="high"><link rel="preload" media="(min-width: 481px)" as="image" href="/media/palac-800.webp" imagesrcset="/media/palac-480.webp 480w, /media/palac-800.webp 800w, /media/palac-1280.webp 1280w, /media/palac-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">' if key == "home" else ""
     lockups = "".join(f'<link rel="prefetch" href="/img/lockup/{l}.svg" as="image">' for l in LANGS if l != lang)
     preload = hero + lockups + "".join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in FONTS_PRELOAD + (FONTS_PRELOAD_CS if lang == "cs" else [])) + \
         '<link rel="preload" href="/img/banner/banner-photo.webp" as="image" fetchpriority="high">'
@@ -328,7 +328,7 @@ def render_home(lang):
     t, u, c = L[lang], L[lang]["ui"], SITE["contact"]
     body = f"""
 <section class="hero" aria-labelledby="home-title">
- <div class="hero-media">{photo('palac', '', sizes='100vw', eager=True)}</div>
+ <div class="hero-media"><picture><source media="(max-width: 480px)" srcset="/media/palac-portrait-960.webp">{photo('palac', '', sizes='100vw', eager=True)}</picture></div>
  <div class="wrap hero-grid">
   <div class="hero-text">
    <p class="kicker">{esc(u['kicker'])}</p>
