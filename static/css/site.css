@@ -172,8 +172,9 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
   .sub-toggle{display:grid;place-items:center;width:52px;background:none;border:0;border-left:1px solid rgba(255,255,255,.12);color:#fff;cursor:pointer}
   .sub-toggle span{width:9px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translate(-2px,-2px);transition:transform var(--med) var(--ease)}
   .sub-toggle[aria-expanded="true"] span{transform:rotate(225deg) translate(-2px,-2px)}
-  .sub{position:static;grid-column:1/-1;max-width:none;width:auto;box-shadow:none;border-top:0;background:#3c3c3c;padding:0;opacity:1;visibility:visible;transform:none;display:none}
-  .has-sub.open>.sub{display:block}
+  .sub{position:static;grid-column:1/-1;max-width:none;width:auto;box-shadow:none;border-top:0;background:#3c3c3c;padding:0;opacity:1;visibility:visible;transform:none;display:none;height:0;overflow:hidden;interpolate-size:allow-keywords;transition:height var(--med) var(--ease),display var(--med) allow-discrete}
+  .has-sub.open>.sub{display:block;height:auto}
+  @starting-style{.has-sub.open>.sub{height:0}}
   .has-sub:focus-within:not(.open)>.sub{display:none}
   .sub a{color:#fff;padding:11px calc(max(var(--gutter),env(safe-area-inset-left,0px)) + 14px)}
   .sub a:hover{background:#333;color:#fff}
