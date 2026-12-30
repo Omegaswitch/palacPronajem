@@ -411,7 +411,7 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .r-title{font:500 1.35rem/1.25 var(--display);color:var(--ink-strong)}
 .plans .r-title{font-size:1.2rem;margin-bottom:var(--s3);max-width:40ch}
 .plan-figure{display:block;border:1px solid var(--rule);background:#fff}
-.plan-figure img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.plan-figure img{width:100%;aspect-ratio:4/3;object-fit:contain;background:none}
 
 @media (max-width:960px){
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s4);padding-block:clamp(56px,14vw,120px) var(--s6)}
