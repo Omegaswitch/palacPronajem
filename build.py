@@ -271,7 +271,9 @@ def room_list(lang, heading="h3"):
         if ROOM[k].get("floor"):
             meta.append(u["floors"][ROOM[k]["floor"]])
         meta.append(fill(u["photos"], n=len(PHOTOS[k])))
-        sizes = "(min-width: 961px) 50vw, 100vw" if i in (0, 6) else "(min-width: 961px) 25vw, 50vw"
+        # tile widths, see .mosaic in site.css; 60vw on a phone is deliberate: the 800 px file is enough there
+        sizes = {0: "(min-width: 961px) 50vw, (min-width: 641px) 100vw, 60vw", 1: "(min-width: 961px) 25vw, 50vw",
+                 3: "(min-width: 961px) 25vw, (min-width: 641px) 100vw, 60vw"}.get(i, "50vw")
         tiles.append(f'<li><a href="{r["url"]}">{photo(cover(k), "", sizes=sizes)}'
                      f'<span class="m-text"><{heading} class="m-title">{esc(r["title"])}</{heading}><span class="m-meta">{esc(" · ".join(meta))}</span></span></a></li>')
     return f'<ul class="mosaic">{"".join(tiles)}</ul>'
@@ -314,7 +316,7 @@ def links(lang):
 def gallery(key, lang):
     u, n, title = L[lang]["ui"], len(PHOTOS[key]), title_of(key, lang)
     items = "".join(f'<li><a class="g-photo" href="/media/{p}-1600.webp" data-i="{i}" aria-label="{esc(u["openPhoto"])}: {esc(fill(u["photoAlt"], room=title, i=i, n=n))}">'
-                    f'{photo(p, fill(u["photoAlt"], room=title, i=i, n=n), sizes="(min-width: 961px) 280px, (min-width: 641px) 33vw, 50vw")}</a></li>'
+                    f'{photo(p, fill(u["photoAlt"], room=title, i=i, n=n), sizes="(min-width: 961px) 280px, (min-width: 641px) 33vw, 36vw")}</a></li>'
                     for i, p in enumerate(PHOTOS[key], 1))
     return (f'<ul class="room-gallery" data-close="{esc(u["close"])}" data-prev="{esc(u["prev"])}" data-next="{esc(u["next"])}">{items}</ul>')
 
