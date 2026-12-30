@@ -410,7 +410,7 @@ def render_contact(lang):
 
 def render_404():
     u = L["cs"]["ui"]
-    body = f'<div class="wrap page page--simple"><header class="page-head"><h1 class="display">{esc(u["notFound"])}</h1></header><div class="prose"><p>{esc(u["notFoundText"])}</p><p><a class="link-strong" href="/">{esc(u["home"])}</a></p></div></div>'
+    body = f'<div class="wrap page page--simple"><header class="page-head"><h1 class="display">{esc(u["notFound"])}</h1></header><div class="prose"><p>{esc(u["notFoundText"])}</p><p lang="en">{esc(L["en"]["ui"]["notFoundText"])}</p><p><a class="link-strong" href="/">{esc(u["home"])}</a></p></div></div>'
     return layout(lang="cs", key=None, title=u["notFound"], body=body, description=u["notFoundText"])
 
 
