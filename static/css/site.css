@@ -217,6 +217,10 @@ html:active-view-transition-type(slide)::view-transition-new(page-main){animatio
 .page-head{grid-column:1/-1;display:grid;gap:var(--s3);padding-block:var(--s4) var(--s2);max-width:58rem}
 .page-main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s6);align-content:start}
 .page-side{min-width:0}
+/* headings and notes sit close to what they belong to, despite the 32px grid gap */
+.page-main section>.display-s{margin-bottom:var(--s3)}
+.page-main>.display-s+*{margin-top:calc(var(--s3) - var(--s6))}
+.page-main>.table-wrap+.small{margin-top:calc(var(--s2) - var(--s6))}
 .page-figure{margin:0;max-width:800px}
 .page-figure img{width:auto;max-width:100%;height:auto;max-height:min(72vh,620px)}
 .content-status{margin:0}
